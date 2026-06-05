@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_app/conponent/MyAppBar.dart';
+import 'package:flutter_app/component/MyAppBar.dart';
 
 class MyScaffold extends StatelessWidget{
   const MyScaffold({super.key});
