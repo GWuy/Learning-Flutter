@@ -1,81 +1,84 @@
 import 'package:flutter/material.dart';
 
-class MyText extends StatelessWidget{
+class MyText extends StatelessWidget {
+  MyText({super.key});
 
-  const MyText({super.key});
+  final _usernameController = TextEditingController();
+  final _passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      backgroundColor: Colors.orangeAccent,
       body: Center(
-        child: Column(
-          //text cơ bản
-          children: [
-            Text("Đăng nhập",
-            style: TextStyle(
-              color: Colors.orange,
-              fontWeight: FontWeight.bold)
-            ),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Text("Tên đăng nhập *",
+        child: Container(
+          width: 340,
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Center(
+                child: Text(
+                  "Đăng nhập",
                   style: TextStyle(
-                      fontWeight: FontWeight.bold
-                  )
-              ),
-            ),
-            TextField(
-              decoration: InputDecoration(
-                hintText: "Nhập tên đăng nhập"
-              ),
-            ),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Text("Mật khẩu *",
-                  style: TextStyle(
-                      fontWeight: FontWeight.bold
-                  )
-              ),
-            ),
-            TextField(
-              decoration: InputDecoration(
-                  hintText: "Nhập mật khẩu"
-              ),
-            ),
-
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                  onPressed: (){},
-                  child: Text(
-                    "Quên mật khẩu",
-                    style: TextStyle(
-                      color: Colors.orange
-                    ),
-                  )
-              ),
-            ),
-
-            SizedBox(
-              width: 292,
-              height: 36,
-              child: ElevatedButton(
-                  onPressed: (){},
-                  style: ElevatedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadiusGeometry.circular(8)
-                    )
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.deepOrange,
                   ),
-                  child: Text(
-                    "Đăng nhập",
-                    style: TextStyle(
-                      color: Colors.grey
-                    ),
-                  ),
+                ),
               ),
-            )
-          ],
+
+              const SizedBox(height: 24),
+
+              const Text("Tên đăng nhập *"),
+
+              const SizedBox(height: 8),
+
+              TextField(
+                controller: _usernameController,
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                  labelText: "Username",
+                ),
+              ),
+
+              const SizedBox(height: 16),
+
+              const Text("Mật khẩu *"),
+
+              const SizedBox(height: 8),
+
+              TextField(
+                controller: _passwordController,
+                obscureText: true,
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                  labelText: "Password",
+                ),
+              ),
+
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {},
+                  child: const Text("Quên mật khẩu"),
+                ),
+              ),
+
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () {},
+                  child: const Text("Đăng nhập"),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_app/component/MyContainer.dart';
 import 'package:flutter_app/component/MyText.dart';
 import 'component/MyScaffold.dart';
 
@@ -17,7 +18,7 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.blue,
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home: const MyText(),
+      home: MyText(),
     );
   }
 }
